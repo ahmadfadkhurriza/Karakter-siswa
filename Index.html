@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Character Development Tracker - Sekolah Rakyat 24 Kediri</title>
+  <style>
+    :root {
+      --primary: #14532d;
+      --primary-light: #166534;
+      --accent: #16a34a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 14px 18px;
+      border-radius: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+    }
+
+    .logos {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.92rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-badge {
+      background: #dcfce7;
+      color: var(--primary);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      border: 1px solid #bbf7d0;
+    }
+
+    /* Buttons */
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      background: #f8fafc;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 8px 14px;
+      font-size: 0.875rem;
+    }
+
+    .btn-outline:hover {
+      background: #dcfce7;
+    }
+
+    .btn-ai {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .btn-ai:hover {
+      background: #dbeafe;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      padding: 14px;
+      font-size: 0.98rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-pdf {
+      width: 100%;
+      background: #1d4ed8;
+      color: #fff;
+      padding: 14px;
+      font-size: 0.98rem;
+    }
+
+    .btn-pdf:hover {
+      background: #1e40af;
+    }
+
+    .btn-pdf-sm {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      margin-right: 6px;
+    }
+
+    .btn-delete {
+      background: #fee2e2;
+      color: var(--danger);
+      padding: 5px 12px;
+      font-size: 0.8rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .notice-card {
+      border-left: 5px solid var(--accent);
+      font-style: italic;
+      color: #334155;
+      font-size: 0.92rem;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* Responsive Rubric Table */
+    .table-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 480px;
+    }
+
+    table.rubric-table th,
+    table.rubric-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    table.rubric-table th {
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    table.rubric-table th:first-child,
+    table.rubric-table td:first-child {
+      text-align: left;
+      width: 34%;
+      font-weight: 600;
+      position: sticky;
+      left: 0;
+      background: inherit;
+    }
+
+    table.rubric-table tbody tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    table.rubric-table tbody tr:nth-child(odd) {
+      background: #ffffff;
+    }
+
+    input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* AI Section Header */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-header label {
+      margin-bottom: 0;
+    }
+
+    .hint-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    /* Modal Riwayat */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      width: 100%;
+      max-width: 660px;
+      max-height: 85vh;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+
+    .history-item h4 {
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .history-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .history-scores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 2000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    /* =========================================
+       PRINT / PDF REPORT VIEW (MATCHING TEMPLATE)
+       ========================================= */
+    #printArea {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 18mm 16mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        color: #000000 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #printArea {
+        display: block !important;
+        width: 100%;
+        font-family: "Times New Roman", Times, Georgia, serif;
+        font-size: 11.5pt;
+        line-height: 1.45;
+        color: #000;
+      }
+
+      .pdf-title {
+        font-size: 13pt;
+        font-weight: bold;
+        margin-bottom: 4px;
+      }
+
+      .pdf-subtitle {
+        font-style: italic;
+        font-size: 10.5pt;
+        margin-bottom: 14px;
+      }
+
+      .pdf-name-row {
+        font-size: 11.5pt;
+        margin-bottom: 10px;
+      }
+
+      .pdf-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 18px;
+      }
+
+      .pdf-table th,
+      .pdf-table td {
+        border: 1px solid #000;
+        padding: 7px 8px;
+        text-align: left;
+        vertical-align: middle;
+        font-size: 10.5pt;
+      }
+
+      .pdf-table th {
+        font-weight: bold;
+        text-align: center;
+        background: #f2f2f2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .pdf-table td.aspek-col {
+        width: 28%;
+        font-weight: normal;
+      }
+
+      .pdf-table td.opt-col {
+        width: 18%;
+        white-space: nowrap;
+      }
+
+      .pdf-check {
+        display: inline-block;
+        width: 13px;
+        height: 13px;
+        border: 1px solid #000;
+        text-align: center;
+        line-height: 12px;
+        font-size: 10px;
+        margin-right: 4px;
+        vertical-align: middle;
+        font-family: sans-serif;
+      }
+
+      .pdf-check.checked {
+        background: #000 !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .pdf-section-title {
+        font-weight: bold;
+        font-size: 11pt;
+        margin-top: 14px;
+        margin-bottom: 6px;
+      }
+
+      .pdf-box {
+        border: 1px solid #000;
+        padding: 10px 12px;
+        min-height: 90px;
+        text-align: justify;
+        font-size: 11pt;
+        white-space: pre-wrap;
+        margin-bottom: 14px;
+      }
+
+      .pdf-footer {
+        margin-top: 28px;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .pdf-sign {
+        text-align: center;
+        width: 220px;
+        font-size: 11pt;
+      }
+
+      .pdf-sign-space {
+        height: 56px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .action-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= WEB APP UI ================= -->
+  <div class="container no-print">
+    <header>
+      <div class="logos">
+        <span class="logo-badge">Kemensos RI</span>
+        <span class="logo-badge">Sekolah Rakyat 24 Kediri</span>
+      </div>
+      <button type="button" class="btn-outline" onclick="openHistory()">Riwayat</button>
+    </header>
+
+    <form id="trackerForm">
+      <div class="card notice-card">
+        Wajib diisi oleh wali asuh sebelum peserta didik pulang sebagai bahan informasi bagi orang tua/wali untuk melakukan pemantauan dan pembimbingan selama masa liburan di rumah.
+      </div>
+
+      <div class="card">
+        <div class="form-group">
+          <label for="namaSiswa">Nama Peserta Didik <span class="required">*</span></label>
+          <input type="text" id="namaSiswa" placeholder="Masukkan nama peserta didik" required />
+        </div>
+        <div class="form-group">
+          <label for="namaWali">Nama Wali Asuh <span class="required">*</span></label>
+          <input type="text" id="namaWali" placeholder="Masukkan nama wali asuh" required />
+        </div>
+        <div class="form-group">
+          <label for="tanggal">Tanggal Penilaian</label>
+          <input type="date" id="tanggal" required />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrapper">
+          <table class="rubric-table">
+            <thead>
+              <tr>
+                <th>Aspek</th>
+                <th>Sangat Baik</th>
+                <th>Baik</th>
+                <th>Cukup</th>
+                <th>Perlu Bimbingan</th>
+              </tr>
+            </thead>
+            <tbody id="rubricBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <label for="perkembangan">Perkembangan karakter dan kebiasaan baik di Sekolah Rakyat yang harus terus dilakukan di rumah</label>
+          <button type="button" class="btn-ai" onclick="generateText('perkembangan')">✨ Bantu AI</button>
+        </div>
+        <div class="form-group">
+          <div class="hint-label">Kata Kunci (untuk panduan AI)</div>
+          <input type="text" id="kwPerkembangan" placeholder="Contoh: sholat wajib tepat waktu, kedisiplinan jam istirahat, bertutur kata santun" />
+        </div>
+        <div class="form-group">
+          <textarea id="perkembangan" placeholder="Tuliskan perkembangan karakter atau klik 'Bantu AI'..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <label for="catatanWali">Catatan Wali Asuh</label>
+          <button type="button" class="btn-ai" onclick="generateText('catatan')">✨ Bantu AI</button>
+        </div>
+        <div class="form-group">
+          <div class="hint-label">Kata Kunci (untuk panduan AI)</div>
+          <input type="text" id="kwCatatan" placeholder="Contoh: inisiatif mengambil peran, membimbing teman, tertib di asrama" />
+        </div>
+        <div class="form-group">
+          <textarea id="catatanWali" placeholder="Tuliskan catatan wali asuh atau klik 'Bantu AI'..."></textarea>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="submit" class="btn-primary">Simpan Penilaian</button>
+        <button type="button" class="btn-pdf" onclick="downloadCurrentPDF()">📄 Unduh PDF</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal Riwayat -->
+  <div class="modal-overlay no-print" id="historyModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Riwayat Penilaian</h3>
+        <button type="button" class="btn-outline" onclick="closeHistory()">Tutup</button>
+      </div>
+      <div class="modal-body" id="historyList"></div>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+
+  <!-- ================= PRINT / PDF TEMPLATE ================= -->
+  <div id="printArea">
+    <div class="pdf-title">B. Perkembangan Karakter</div>
+    <div class="pdf-subtitle">
+      (Wajib diisi oleh wali asuh sebelum peserta didik pulang sebagai bahan informasi bagi orang tua/wali untuk melakukan pemantauan dan pembimbingan selama masa liburan di rumah)
+    </div>
+
+    <div class="pdf-name-row">
+      <strong>Nama Peserta Didik:</strong> <span id="p_namaSiswa"></span>
+    </div>
+
+    <table class="pdf-table">
+      <thead>
+        <tr>
+          <th rowspan="1" style="width:28%;">Aspek</th>
+          <th colspan="4">Keterangan (pilih salah satu dengan jawaban yang sesuai)</th>
+        </tr>
+      </thead>
+      <tbody id="p_rubricBody"></tbody>
+    </table>
+
+    <div class="pdf-section-title">
+      Perkembangan karakter dan kebiasaan baik di Sekolah Rakyat yang harus terus dilakukan di rumah
+    </div>
+    <div class="pdf-box" id="p_perkembangan"></div>
+
+    <div class="pdf-section-title">Catatan Wali Asuh</div>
+    <div class="pdf-box" id="p_catatanWali"></div>
+
+    <div class="pdf-footer">
+      <div class="pdf-sign">
+        <div id="p_tanggal"></div>
+        <div>Wali Asuh,</div>
+        <div class="pdf-sign-space"></div>
+        <strong id="p_namaWali"></strong>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const aspekList = [
+      "Disiplin",
+      "Tanggung jawab",
+      "Kejujuran",
+      "Kerja sama",
+      "Kepedulian terhadap teman",
+      "Kemandirian",
+      "Kesopanan"
+    ];
+    const skalaList = ["Sangat Baik", "Baik", "Cukup", "Perlu Bimbingan"];
+    const STORAGE_KEY = "sr_character_tracker_data_v2";
+
+    // Set tanggal hari ini
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("tanggal").value = today;
+
+    // Render baris tabel rubrik pada form
+    const rubricBody = document.getElementById("rubricBody");
+    aspekList.forEach((aspek, i) => {
+      const tr = document.createElement("tr");
+      let html = `<td>${aspek}</td>`;
+      skalaList.forEach((skala) => {
+        html += `
+          <td>
+            <input type="radio" name="aspek_${i}" value="${skala}" required aria-label="${aspek} - ${skala}" />
+          </td>`;
+      });
+      tr.innerHTML = html;
+      rubricBody.appendChild(tr);
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function getSelectedScores() {
+      const scores = {};
+      aspekList.forEach((aspek, i) => {
+        const checked = document.querySelector(`input[name="aspek_${i}"]:checked`);
+        if (checked) scores[aspek] = checked.value;
+      });
+      return scores;
+    }
+
+    function formatTanggalID(isoDate) {
+      if (!isoDate) return "";
+      const bulan = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      return `${parseInt(parts[2], 10)} ${bulan[parseInt(parts[1], 10) - 1]} ${parts[0]}`;
+    }
+
+    // Generator narasi otomatis sesuai gaya laporan Sekolah Rakyat 24 Kediri
+    function generateText(type) {
+      const nama = document.getElementById("namaSiswa").value.trim() || "Ananda";
+      const scores = getSelectedScores();
+
+      const sangatBaik = Object.keys(scores).filter(k => scores[k] === "Sangat Baik");
+      const baik = Object.keys(scores).filter(k => scores[k] === "Baik");
+      const perluBimbingan = Object.keys(scores).filter(k => scores[k] === "Perlu Bimbingan" || scores[k] === "Cukup");
+
+      if (type === "perkembangan") {
+        const kw = document.getElementById("kwPerkembangan").value.trim();
+        let teks = `${nama} menunjukkan perkembangan karakter yang baik di Sekolah Rakyat 24 KEDIRI`;
+        if (baik.length > 0) {
+          teks += `: ${baik.map(s => s.toLowerCase()).join(", ")}`;
+        }
+        if (sangatBaik.length > 0) {
+          teks += `; ${sangatBaik.map(s => s.toLowerCase()).join(", ")} juga sangat menonjol`;
+        }
+        teks += `. Kebiasaan baik ini tampak dalam kepatuhan terhadap aturan kelas, kesiapan tugas, serta interaksi santun dan membantu teman. `;
+        if (kw) {
+          teks += `Mohon dukungan orang tua untuk menjaga konsistensi di rumah dengan membiasakan ${kw} agar selaras dengan pembiasaan di Sekolah Rakyat.`;
+        } else {
+          teks += `Mohon dukungan orang tua untuk menjaga konsistensi di rumah dengan membiasakan pengelolaan waktu belajar dan istirahat yang tertib, melatih tanggung jawab sehari-hari, serta terus menumbuhkan kejujuran dan kesantunan. Tolong perhatikan ibadah sholat wajibnya dan kedisiplinan jam istirahat agar selaras dengan pembiasaan di Sekolah Rakyat.`;
+        }
+        if (perluBimbingan.length > 0) {
+          teks += ` Mohon pendampingan lebih khusus pada aspek ${perluBimbingan.map(s => s.toLowerCase()).join(", ")}.`;
+        }
+        document.getElementById("perkembangan").value = teks;
+        showToast("Draf perkembangan berhasil dibuat");
+      } else {
+        const kw = document.getElementById("kwCatatan").value.trim();
+        let teks = `${nama} menunjukkan perkembangan karakter yang positif; Ananda sudah melaksanakan kegiatan di asrama dengan tertib dan teratur serta konsisten dalam pembiasaan sehari-hari. `;
+        if (kw) {
+          teks += `Saran kami, pertahankan kebiasaan baik ini dan tingkatkan ${kw}, dengan harapan Ananda semakin menjadi teladan di lingkungan asrama dan sekolah.`;
+        } else {
+          teks += `Saran kami, pertahankan kebiasaan baik ini dan tingkatkan inisiatif dalam mengambil peran serta membimbing teman, dengan harapan Ananda semakin menjadi teladan di lingkungan asrama dan sekolah.`;
+        }
+        document.getElementById("catatanWali").value = teks;
+        showToast("Draf catatan wali asuh berhasil dibuat");
+      }
+    }
+
+    // Populasi template cetak/PDF sesuai dokumen asli
+    function renderPDFAndPrint(entry) {
+      document.getElementById("p_namaSiswa").textContent = entry.namaSiswa || "-";
+      document.getElementById("p_namaWali").textContent = entry.namaWali || "-";
+      document.getElementById("p_tanggal").textContent = `Kediri, ${formatTanggalID(entry.tanggal)}`;
+      document.getElementById("p_perkembangan").textContent = entry.perkembangan || "-";
+      document.getElementById("p_catatanWali").textContent = entry.catatanWali || "-";
+
+      const pBody = document.getElementById("p_rubricBody");
+      pBody.innerHTML = aspekList.map(aspek => {
+        const chosen = entry.scores[aspek] || "";
+        const cells = skalaList.map(skala => {
+          const isChecked = chosen === skala;
+          return `<td class="opt-col"><span class="pdf-check ${isChecked ? 'checked' : ''}">${isChecked ? '✓' : ''}</span>${skala}</td>`;
+        }).join("");
+        return `<tr><td class="aspek-col">${aspek}</td>${cells}</tr>`;
+      }).join("");
+
+      // Ubah judul dokumen sementara agar nama file PDF saat disimpan otomatis sesuai nama siswa
+      const origTitle = document.title;
+      const safeName = (entry.namaSiswa || "Peserta_Didik").replace(/\s+/g, "_");
+      document.title = `perkembangan-karakter-${safeName}`;
+
+      window.print();
+
+      setTimeout(() => {
+        document.title = origTitle;
+      }, 1000);
+    }
+
+    function getCurrentFormEntry() {
+      return {
+        id: Date.now(),
+        namaSiswa: document.getElementById("namaSiswa").value.trim(),
+        namaWali: document.getElementById("namaWali").value.trim(),
+        tanggal: document.getElementById("tanggal").value,
+        scores: getSelectedScores(),
+        perkembangan: document.getElementById("perkembangan").value.trim(),
+        catatanWali: document.getElementById("catatanWali").value.trim()
+      };
+    }
+
+    function downloadCurrentPDF() {
+      const form = document.getElementById("trackerForm");
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const entry = getCurrentFormEntry();
+      renderPDFAndPrint(entry);
+    }
+
+    // Simpan data ke localStorage
+    document.getElementById("trackerForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const entry = getCurrentFormEntry();
+
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      data.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+      showToast("Penilaian berhasil disimpan! Membuka pratinjau PDF...");
+      renderPDFAndPrint(entry);
+    });
+
+    // Riwayat
+    function openHistory() {
+      renderHistory();
+      document.getElementById("historyModal").classList.add("active");
+    }
+
+    function closeHistory() {
+      document.getElementById("historyModal").classList.remove("active");
+    }
+
+    function downloadHistoryPDF(id) {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const entry = data.find(item => item.id === id);
+      if (entry) {
+        closeHistory();
+        renderPDFAndPrint(entry);
+      }
+    }
+
+    function deleteEntry(id) {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").filter(item => item.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      renderHistory();
+      showToast("Data dihapus");
+    }
+
+    function renderHistory() {
+      const listEl = document.getElementById("historyList");
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+      if (data.length === 0) {
+        listEl.innerHTML = `<p style="color:#64748b; text-align:center; padding:20px 0;">Belum ada riwayat penilaian yang tersimpan.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = data.map(item => `
+        <div class="history-item">
+          <h4>${item.namaSiswa}</h4>
+          <div class="history-meta">Wali Asuh: ${item.namaWali} • Tanggal: ${formatTanggalID(item.tanggal)}</div>
+          <div class="history-scores">
+            ${Object.entries(item.scores).map(([k, v]) => `<span class="badge">${k}: ${v}</span>`).join("")}
+          </div>
+          ${item.perkembangan ? `<p style="font-size:0.88rem; margin-bottom:6px;"><strong>Perkembangan:</strong> ${item.perkembangan}</p>` : ""}
+          ${item.catatanWali ? `<p style="font-size:0.88rem; margin-bottom:8px;"><strong>Catatan:</strong> ${item.catatanWali}</p>` : ""}
+          <button type="button" class="btn-pdf-sm" onclick="downloadHistoryPDF(${item.id})">📄 Unduh PDF</button>
+          <button type="button" class="btn-delete" onclick="deleteEntry(${item.id})">Hapus</button>
+        </div>
+      `).join("");
+    }
+  </script>
+</body>
+</html>
